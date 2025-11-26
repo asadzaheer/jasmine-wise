@@ -80,65 +80,65 @@ const loadRules = () => {
     //     }
     //   ]
     // }
-    {
-      id: 1,
-      name: "Custom Multi-Action Rule",
-      description: "3 actions on Incoming payment (EUR) (min: 100)",
-      trigger: "incoming_payment",
-      triggerCurrency: "EUR",
-      threshold: null,
-      minAmount: 100,
-      nextRun: "At next trigger",
-      actions: [
-        {
-          _custom: {
-            type: "reactive",
-            stateTypeName: "Reactive",
-            value: {
-              type: "convert",
-              conversionType: "percentage",
-              percentage: 50,
-              toCurrency: "GBP",
-              to: "",
-              toJar: "",
-              amount: null,
-            },
-          },
-        },
-        {
-          _custom: {
-            type: "reactive",
-            stateTypeName: "Reactive",
-            value: {
-              type: "convert",
-              conversionType: "percentage",
-              percentage: 10,
-              toCurrency: "USD",
-              to: "",
-              toJar: "",
-              amount: null,
-            },
-          },
-        },
-        {
-          _custom: {
-            type: "reactive",
-            stateTypeName: "Reactive",
-            value: {
-              type: "move",
-              conversionType: "percentage",
-              percentage: 10,
-              toCurrency: "EUR",
-              to: "Savings",
-              toJar: "",
-              amount: null,
-            },
-          },
-        },
-      ],
-      active: true,
-      activityLog: [],
-    },
+    // {
+    //   id: 1,
+    //   name: "Custom Multi-Action Rule",
+    //   description: "3 actions on Incoming payment (EUR) (min: 100)",
+    //   trigger: "incoming_payment",
+    //   triggerCurrency: "EUR",
+    //   threshold: null,
+    //   minAmount: 100,
+    //   nextRun: "At next trigger",
+    //   actions: [
+    //     {
+    //       _custom: {
+    //         type: "reactive",
+    //         stateTypeName: "Reactive",
+    //         value: {
+    //           type: "convert",
+    //           conversionType: "percentage",
+    //           percentage: 50,
+    //           toCurrency: "GBP",
+    //           to: "",
+    //           toJar: "",
+    //           amount: null,
+    //         },
+    //       },
+    //     },
+    //     {
+    //       _custom: {
+    //         type: "reactive",
+    //         stateTypeName: "Reactive",
+    //         value: {
+    //           type: "convert",
+    //           conversionType: "percentage",
+    //           percentage: 10,
+    //           toCurrency: "USD",
+    //           to: "",
+    //           toJar: "",
+    //           amount: null,
+    //         },
+    //       },
+    //     },
+    //     {
+    //       _custom: {
+    //         type: "reactive",
+    //         stateTypeName: "Reactive",
+    //         value: {
+    //           type: "move",
+    //           conversionType: "percentage",
+    //           percentage: 10,
+    //           toCurrency: "EUR",
+    //           to: "Savings",
+    //           toJar: "",
+    //           amount: null,
+    //         },
+    //       },
+    //     },
+    //   ],
+    //   active: true,
+    //   activityLog: [],
+    // },
   ]
 }
 

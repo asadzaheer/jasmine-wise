@@ -11,7 +11,7 @@
         <!-- Modal -->
         <div class="relative bg-white rounded-wise shadow-2xl max-w-md w-full p-6 z-10">
           <div class="flex items-center justify-between mb-6">
-            <h2 class="text-2xl font-bold">Add Money</h2>
+            <h2 class="text-2xl font-bold">{{ title }}</h2>
             <button 
               @click="closeModal"
               class="text-wise-gray-500 hover:text-wise-gray-700 text-2xl leading-none"
@@ -55,9 +55,9 @@
 
             <!-- Preview -->
             <div class="mb-6 p-4 bg-wise-gray-50 rounded-lg">
-              <div class="text-sm text-wise-gray-600 mb-1">You're adding:</div>
-              <div class="text-2xl font-bold text-wise-green-dark">
-                {{ formatAmount(amount, selectedCurrency) }}
+              <div class="text-sm text-wise-gray-600 mb-1">{{ previewText }}</div>
+              <div class="text-2xl font-bold" :class="isSpending ? 'text-orange-600' : 'text-wise-green-dark'">
+                {{ isSpending ? '-' : '+' }}{{ formatAmount(amount, selectedCurrency) }}
               </div>
             </div>
 
@@ -75,7 +75,7 @@
                 class="flex-1 btn-primary"
                 :disabled="!amount || amount <= 0"
               >
-                Add Money
+                {{ buttonText }}
               </button>
             </div>
           </form>
@@ -86,16 +86,27 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 
 const props = defineProps({
-  isOpen: Boolean
+  isOpen: Boolean,
+  mode: {
+    type: String,
+    default: 'add',
+    validator: (value) => ['add', 'spend'].includes(value)
+  }
 })
 
 const emit = defineEmits(['close', 'add-money'])
 
 const amount = ref(null)
 const selectedCurrency = ref('EUR')
+
+const isSpending = computed(() => props.mode === 'spend')
+
+const title = computed(() => isSpending.value ? 'Spend Money' : 'Add Money')
+const previewText = computed(() => isSpending.value ? "You're spending:" : "You're adding:")
+const buttonText = computed(() => isSpending.value ? 'Spend Money' : 'Add Money')
 
 // Reset form when modal opens
 watch(() => props.isOpen, (newVal) => {

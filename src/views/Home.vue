@@ -68,14 +68,16 @@
 
     <!-- Add Money Modal -->
     <AddMoneyModal 
-      :is-open="isAddMoneyModalOpen" 
+      :is-open="isAddMoneyModalOpen"
+      mode="add"
       @close="closeAddMoneyModal"
       @add-money="handleAddMoney"
     />
 
     <!-- Spend Money Modal -->
     <AddMoneyModal 
-      :is-open="isSpendMoneyModalOpen" 
+      :is-open="isSpendMoneyModalOpen"
+      mode="spend"
       @close="closeSpendMoneyModal"
       @add-money="handleSpendMoney"
     />
